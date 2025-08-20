@@ -1,0 +1,396 @@
+/* ====================================
+   EDUCATIONAL APPLET TEMPLATE
+   EXACT 16:9 RESPONSIVE SCALING SYSTEM
+   ==================================== */
+
+/* CSS Variables for Consistent Design */
+:root {
+    /* Color Palette */
+    --clr-primary: #3498DB;
+    --clr-secondary: #2ECC71;
+    --clr-accent: #FF7F3F;
+    --clr-success: #27AE60;
+    --clr-warning: #F39C12;
+    --clr-error: #E74C3C;
+    --clr-info: #9B59B6;
+
+    /* Neutral Colors */
+    --clr-white: #FFFFFF;
+    --clr-light: #F8F9FA;
+    --clr-gray: #6C757D;
+    --clr-dark: #2C3E50;
+    --clr-black: #000000;
+
+    /* Typography */
+    --font-family-primary: 'Arial', 'Helvetica', sans-serif;
+    --font-family-secondary: 'Georgia', 'Times', serif;
+    --font-size-base: 16px;
+    --font-size-small: 14px;
+    --font-size-large: 18px;
+    --font-size-xlarge: 24px;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+
+    /* Border Radius */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* Z-Index Scale */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+}
+
+/* Subtle Glow Animation for Next Button */
+@keyframes subtleGlow {
+    from {
+        box-shadow: 0 0 8px #FFD700;
+    }
+    to {
+        box-shadow: 0 0 12px #FFD700;
+    }
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    color: var(--clr-dark);
+    background: #123;
+    overflow: hidden;
+}
+
+/* ====================================
+   EXACT 16:9 RESPONSIVE SCALING SYSTEM
+   ==================================== */
+
+/* Viewport container fills the screen and hides overflow */
+.responsive-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: url('../assets/background.png') center center / cover no-repeat;
+}
+
+/* Fixed 1920×1080 "design canvas" - centered and uniformly scaled */
+.responsive-wrapper {
+    width: 1920px;
+    height: 1080px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: top left;
+    /* Keep one order consistently */
+    transform: scale(var(--scaleFactor)) translate(-50%, -50%);
+}
+
+/* ====================================
+   REACT ROOT STYLES
+   ==================================== */
+
+#react-root {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* ====================================
+   COMPONENT BASE STYLES
+   ==================================== */
+
+/* Header Component */
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 135px; /* 12.5% of 1080 */
+    background: rgba(42, 78, 128, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.header .title {
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Left Panel Component */
+.left-panel {
+    position: absolute;
+    top: 135px; /* Below header */
+    left: 0;
+    width: 480px; /* 25% of 1920 */
+    height: 945px; /* 87.5% of 1080 */
+    background: rgba(40, 90, 150, 0.9);
+    z-index: 50;
+}
+
+.left-panel .upper-half {
+    height: 50%;
+    width: 100%;
+    position: relative;
+}
+
+.left-panel .functional {
+    height: 50%;
+    width: 100%;
+    position: relative;
+}
+
+/* Dialogue Box - MOVED TO UPPER HALF, BOTTOM ALIGNED */
+.dialogue-container {
+    position: absolute;
+    bottom: 20px; /* Bottom aligned in upper half */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78%;
+    height: 160px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 60; /* Ensure it's above other elements */
+}
+
+/* Character Container - INCREASED SIZE TO 3X, NO ANIMATIONS, BOTTOM ALIGNED */
+.character-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Increased from 60% to 100% to use full container */
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.character-image {
+    height: 100%; /* Increased from max-height to full height */
+    width: auto; /* Maintain aspect ratio */
+    object-fit: contain; /* Ensure character fits properly */
+    /* Remove any animations or transitions */
+    transition: none;
+    animation: none;
+}
+
+/* Right Panel Component - SOLID BACKGROUND, NO TRANSPARENCY */
+.right-panel {
+    position: absolute;
+    top: 135px; /* Below header */
+    left: 480px; /* Right of left panel */
+    width: 1440px; /* 75% of 1920 */
+    height: 945px; /* 87.5% of 1080 */
+    background: #2A3E5A; /* Solid color instead of transparent */
+    z-index: 50;
+}
+
+.right-panel .top-row {
+    height: 10%;
+    width: 100%;
+}
+
+.right-panel .middle-row {
+    height: 80%;
+    width: 100%;
+    display: flex;
+}
+
+.right-panel .bottom-row {
+    height: 10%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px;
+}
+
+/* Problem Board */
+.problem-board-container {
+    width: 50%;
+    height: 100%;
+    padding: 20px;
+}
+
+.problem-board {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+/* Interaction Panel */
+.interaction-panel-container {
+    width: 50%;
+    height: 100%;
+    padding: 20px;
+}
+
+.interaction-panel {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+/* CTA Button - Styles now handled by React inline styles */
+.cta-button {
+    /* Base styles only - specific styling handled by React */
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Force button size with higher specificity */
+button.cta-button {
+    min-width: 200px !important;
+    width: auto !important;
+    height: 80px !important;
+    font-size: 40px !important;
+    padding: 0 20px !important;
+    white-space: nowrap !important;
+}
+
+/* Enhanced button highlighting for initial step */
+button.cta-button {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+/* Subtle blinking outline border - only when enabled */
+button.cta-button:not(:disabled) {
+    animation: blinkBorder 2s ease-in-out infinite !important;
+}
+
+/* Disabled button - no blinking */
+button.cta-button:disabled {
+    animation: none !important;
+}
+
+/* Blinking border animation */
+@keyframes blinkBorder {
+    0%, 100% { 
+        box-shadow: 0 0 8px #FFD700;
+    }
+    50% { 
+        box-shadow: 0 0 16px #FFD700, 0 0 24px rgba(255, 215, 0, 0.5);
+    }
+}
+
+/* Navigation component styles */
+.navigation-container {
+    position: relative;
+    margin-left: auto;
+    margin-top: -4px;
+    z-index: 1000;
+}
+
+.navigation-container .cta-button {
+    min-width: 200px !important;
+    width: auto !important;
+    height: 80px !important;
+    font-size: 40px !important;
+    padding: 0 20px !important;
+    white-space: nowrap !important;
+}
+
+/* Ensure bottom row properly contains the navigation */
+.bottom-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 20px !important;
+}
+
+/* ====================================
+   UTILITY CLASSES
+   ==================================== */
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-center { justify-content: center; align-items: center; }
+.flex-between { justify-content: space-between; }
+.flex-end { justify-content: flex-end; }
+
+.hidden { display: none; }
+.visible { display: block; }
+
+/* ====================================
+   RESPONSIVE UTILITIES
+   ==================================== */
+
+/* For any elements that need to be responsive outside the wrapper */
+@media (max-width: 768px) {
+    .mobile-hidden { display: none; }
+}
+
+@media (min-width: 1920px) {
+    .desktop-only { display: block; }
+}
+
+

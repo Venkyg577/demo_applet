@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Short Stacking Method - Subtraction L3</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <!-- EXACT 16:9 RESPONSIVE SCALING PATTERN -->
+    <div class="responsive-container">
+        <div class="responsive-wrapper">
+            <!-- React Root - Build everything in 1920×1080 coordinates -->
+            <div id="react-root" class="main-container"></div>
+        </div>
+    </div>
+
+    <!-- Mini React - OFFLINE REACT IMPLEMENTATION -->
+    <script src="src/system/mini-react.js"></script>
+
+    <!-- Scaling System - EXACT 16:9 RESPONSIVE SCALING -->
+    <script src="src/system/scaling-system.js"></script>
+
+    <!-- JavaScript Modules -->
+    <script src="src/core/lesson-script.js"></script>
+    <script src="src/system/components.js"></script>
+    
+    <!-- Modular Components (loaded as regular scripts for compatibility) -->
+    <script>
+        // Load modular components via script injection for file:// compatibility
+        function loadModularComponents() {
+            const scripts = [
+                'src/components/Character.js',
+                'src/components/CTAButton.js', 
+                'src/components/MCQPanel.js'
+            ];
+            
+            let loadedCount = 0;
+            scripts.forEach(src => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = () => {
+                    loadedCount++;
+                    if (loadedCount === scripts.length) {
+                        // All components loaded, make them available globally
+                        if (window.MCQPanelClass) window.MCQPanel = window.MCQPanelClass;
+                        if (window.CTAButtonClass) window.CTAButton = window.CTAButtonClass;
+                        if (window.DialogueBoxClass) window.DialogueBox = window.DialogueBoxClass;
+                        if (window.CharacterImageClass) window.CharacterImage = window.CharacterImageClass;
+                        if (window.CharacterClass) window.Character = window.CharacterClass;
+                    }
+                };
+                script.onerror = () => {
+                    // Fallback components will be used from main components.js
+                };
+                document.head.appendChild(script);
+            });
+        }
+        
+        // Load components after DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadModularComponents);
+        } else {
+            loadModularComponents();
+        }
+    </script>
+
+    <!-- Language Support -->
+    <script src="src/core/languages.js"></script>
+
+    <!-- Audio Manager -->
+    <script src="src/core/audio-manager.js"></script>
+
+    <!-- Core App Files -->
+    <script src="src/core/step-manager.js"></script>
+    <script src="src/core/app.js"></script>
+
+    <!-- Application Configuration -->
+    <script>
+        // ====================================
+        // APP CONFIGURATION
+        // ====================================
+        const APP_CONFIG = {
+            // Debug mode (set to false for production)
+            DEBUG_MODE: false,
+
+            // Performance
+            ANIMATION_ENABLED: true,
+            CACHE_ENABLED: true,
+
+            // Language Settings
+            SUPPORTED_LANGUAGES: ['en', 'id'],
+            DEFAULT_LANGUAGE: 'en'
+        };
+
+        // Initialize application when DOM is ready
+        document.addEventListener('DOMContentLoaded', function () {
+            // Test scaling system
+            if (typeof scalingSystem !== 'undefined') {
+                setTimeout(() => {
+                    scalingSystem.testScaling();
+                }, 500);
+            }
+
+            // Initialize the application
+            if (typeof initializeApp === 'function') {
+                initializeApp();
+            }
+        });
+
+        // Make configuration globally available
+        window.APP_CONFIG = APP_CONFIG;
+    </script>
+</body>
+
+</html>
